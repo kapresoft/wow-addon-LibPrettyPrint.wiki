@@ -1,5 +1,7 @@
 LibPrettyPrint exists to solve a fundamental limitation of Lua debugging in World of Warcraft: print() is effectively useless for inspecting anything beyond simple values. Tables are shown as opaque memory references, nested data is unreadable, cyclic structures can crash naive printers, and ad-hoc debugging quickly turns into copy-paste chaos. LibPrettyPrint provides a safe, readable, and developer-friendly way to print Lua values—especially tables—so you can see real data structures at runtime, understand state instantly, and debug complex addons without writing one-off dump code every time.
 
+LibPrettyPrint is intended for development and debugging, not user-facing UI output.
+
 ## Interface Definition File
 - [Interface.lua][1]
 
@@ -27,6 +29,7 @@ local data = {
   }
 }
 
+-- Without LibPrettyPrint, this would print: Data: table: 0x...
 print('Data:', fmt(data))
 ```
 
@@ -173,6 +176,6 @@ If the predicate returns `false`, the printer becomes a **no-op**—the call is 
 * Allows dynamic runtime control
 * Keeps production code clean
 
-Predicates are evaluated **at call time**, so changes to state (such as toggling a debug flag) take effect immediately. This makes the Printer a powerful and low-friction tool for controlled debugging throughout your addon.
+Predicates are evaluated **at call time**, so changes to state (such as toggling a debug flag) take effect immediately. This makes the Printer a powerful and low-friction tool for controlled debugging throughout your addon. This allows debug output to be toggled on/off without recreating the printer.
 
 [1]: /kapresoft/wow-addon-LibPrettyPrint/tree/main/LibPrettyPrint/Libs/Developer/Interface.lua
