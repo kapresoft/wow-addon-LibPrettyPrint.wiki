@@ -1,5 +1,8 @@
 LibPrettyPrint exists to solve a fundamental limitation of Lua debugging in World of Warcraft: print() is effectively useless for inspecting anything beyond simple values. Tables are shown as opaque memory references, nested data is unreadable, cyclic structures can crash naive printers, and ad-hoc debugging quickly turns into copy-paste chaos. LibPrettyPrint provides a safe, readable, and developer-friendly way to print Lua values—especially tables—so you can see real data structures at runtime, understand state instantly, and debug complex addons without writing one-off dump code every time.
 
+## Interface Definition File
+- [Interface.lua][1]
+
 ## When to use Printer vs Formatter
 
 * Use **Formatter** when you need a string (logs, tooltips, saved output)
@@ -27,7 +30,36 @@ local data = {
 print('Data:', fmt(data))
 ```
 
-What you get:
+#### Output:
+
+<img width="666" height="131" alt="image" src="https://github.com/user-attachments/assets/a10bc96e-d1b1-4cb8-a6c5-babb6fabdfa2" />
+
+#### With Additional Options
+
+```lua
+function()
+  local fmt = LibPrettyPrint:Formatter({
+    multiline_tables = true, depth_limit = 3
+  })
+
+  local data = {
+    a = 1,
+    b = {
+      c = 2,
+      d = { 3, 4, 5 },
+    }
+  }
+
+  print('Data:', fmt(data))
+end,
+```
+
+#### Output:
+
+<img width="668" height="154" alt="image" src="https://github.com/user-attachments/assets/0820775e-6246-4a85-8755-d817adbe11b7" />
+
+#### What you get:
+
 - Human-readable table output
 - Nested structures expanded safely
 - No infinite loops from cyclic tables
@@ -143,4 +175,4 @@ If the predicate returns `false`, the printer becomes a **no-op**—the call is 
 
 Predicates are evaluated **at call time**, so changes to state (such as toggling a debug flag) take effect immediately. This makes the Printer a powerful and low-friction tool for controlled debugging throughout your addon.
 
-
+[1]: /kapresoft/wow-addon-LibPrettyPrint/tree/main/LibPrettyPrint/Libs/Developer/Interface.lua
